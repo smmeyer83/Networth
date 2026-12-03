@@ -3,10 +3,29 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SchemaError, parseSnapshot } from '../src/lib/schema.ts';
-import { ITERATIONS, decryptString, encryptString } from '../src/lib/vault.ts';
+import { ITERATIONS, KDF, MAX_ITERATIONS, MIN_ITERATIONS, decryptString, encryptString } from '../src/lib/vault.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const PASSPHRASE = 'sample-passphrase';
+
+function assertWellFormedEnvelope(value, label) {
+  assert.equal(typeof value, 'object', label);
+  assert.ok(value !== null && !Array.isArray(value), label);
+  assert.equal(value.v, 1, label);
+  assert.equal(value.kdf, KDF, label);
+  assert.equal(Number.isInteger(value.iterations), true, label);
+  assert.ok(value.iterations >= MIN_ITERATIONS && value.iterations <= MAX_ITERATIONS, label);
+  for (const field of ['salt', 'iv', 'ciphertext']) {
+    assert.equal(typeof value[field], 'string', `${label} ${field}`);
+    assert.ok(value[field].length > 0, `${label} ${field}`);
+  }
+  const salt = Buffer.from(value.salt, 'base64');
+  const iv = Buffer.from(value.iv, 'base64');
+  const ciphertext = Buffer.from(value.ciphertext, 'base64');
+  assert.equal(salt.length, 16, label);
+  assert.equal(iv.length, 12, label);
+  assert.ok(ciphertext.length >= 17, label);
+}
 
 function flip(value) {
   const chars = value.split('');
@@ -16,12 +35,12 @@ function flip(value) {
 }
 
 const sample = JSON.parse(await readFile(path.join(root, 'sample-data.json'), 'utf8'));
-const envelope = JSON.parse(await readFile(path.join(root, 'public/data.enc.json'), 'utf8'));
+const shipped = JSON.parse(await readFile(path.join(root, 'public/data.enc.json'), 'utf8'));
+assertWellFormedEnvelope(shipped, 'public/data.enc.json');
 
-assert.equal(envelope.v, 1);
-assert.equal(envelope.kdf, 'PBKDF2-SHA256');
+const envelope = JSON.parse(await readFile(path.join(root, 'fixtures/sample.enc.json'), 'utf8'));
+assertWellFormedEnvelope(envelope, 'fixtures/sample.enc.json');
 assert.equal(envelope.iterations, ITERATIONS);
-assert.equal(envelope.iterations, 600000);
 
 const plain = await decryptString(envelope, PASSPHRASE);
 assert.deepEqual(JSON.parse(plain), sample);

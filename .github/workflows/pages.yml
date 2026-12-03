@@ -56,6 +56,19 @@ jobs:
           assert manifest['display'] == 'standalone'
           for icon in manifest['icons']:
               assert icon['src'].startswith(base), icon['src']
+          import base64
+          shipped = json.loads((root / 'data.enc.json').read_text())
+          assert isinstance(shipped, dict)
+          assert shipped.get('v') == 1
+          assert shipped.get('kdf') == 'PBKDF2-SHA256'
+          assert isinstance(shipped.get('iterations'), int)
+          assert 100_000 <= shipped['iterations'] <= 2_000_000
+          def b64len(value):
+              assert isinstance(value, str) and value
+              return len(base64.b64decode(value, validate=True))
+          assert b64len(shipped['salt']) == 16
+          assert b64len(shipped['iv']) == 12
+          assert b64len(shipped['ciphertext']) >= 17
           html = (root / 'index.html').read_text()
           assert '/Networth/apple-touch-icon.png' in html
           assert 'encrypt.html' not in html
