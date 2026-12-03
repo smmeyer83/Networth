@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Outfit Variable', 'Avenir Next', 'Segoe UI', sans-serif;
+  --font-serif: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+  --color-ink: #090b10;
+  --color-panel: #141820;
+  --color-line: #2a303b;
+  --color-cream: #f4f0e6;
+  --color-muted: #c2bbb0;
+  --color-faint: #9a9488;
+  --color-gold: #e4c48a;
+  --color-sage: #9dccb2;
+  --color-coral: #f0b2a6;
+}
+
+@layer base {
+  html {
+    background: #090b10;
+    color: #f4f0e6;
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    background-color: #090b10;
+    background-image:
+      radial-gradient(80% 42% at 50% -12%, rgba(228, 196, 138, 0.18), transparent 60%),
+      radial-gradient(42% 28% at 100% 0%, rgba(157, 204, 178, 0.07), transparent 55%);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  #root {
+    min-height: 100dvh;
+  }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+  }
+
+  ::selection {
+    background: rgba(228, 196, 138, 0.28);
+  }
+
+  :focus-visible {
+    outline: 2px solid #e4c48a;
+    outline-offset: 2px;
+  }
+
+  ::placeholder {
+    color: #9a9488;
+  }
+}
+
+.session-cover {
+  display: none;
+}
+
+html.is-concealed .session-cover {
+  display: flex;
+}
+
+html.is-concealed .sensitive {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

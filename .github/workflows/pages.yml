@@ -1,0 +1,88 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          BASE_PATH: /Networth/
+
+      - name: Check the publish directory
+        run: |
+          test ! -e dist/encrypt.html
+          test ! -e dist/sample-data.json
+          test ! -d dist/private
+          test -f dist/data.enc.json
+          test -f dist/sw.js
+          test -f dist/manifest.webmanifest
+          test -f dist/.nojekyll
+          python3 - << 'PY'
+          import json
+          from pathlib import Path
+          root = Path('dist')
+          manifest = json.loads((root / 'manifest.webmanifest').read_text())
+          base = '/Networth/'
+          assert manifest['id'] == base
+          assert manifest['start_url'] == base
+          assert manifest['scope'] == base
+          assert manifest['display'] == 'standalone'
+          for icon in manifest['icons']:
+              assert icon['src'].startswith(base), icon['src']
+          html = (root / 'index.html').read_text()
+          assert '/Networth/apple-touch-icon.png' in html
+          assert 'encrypt.html' not in html
+          banned = ('sample-passphrase', 'NET_WORTH_PASSPHRASE')
+          for path in root.rglob('*'):
+              if not path.is_file() or path.name == 'data.enc.json':
+                  continue
+              if path.suffix not in {'.html', '.js', '.webmanifest', '.txt', '.svg', '.css'}:
+                  continue
+              text = path.read_text(errors='ignore')
+              for secret in banned:
+                  if secret in text:
+                      raise SystemExit(f'{path} contains {secret}')
+          PY
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

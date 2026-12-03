@@ -1,0 +1,132 @@
+{
+  "asOf": "2026-11-30",
+  "notes": "Fictional figures for the sample file. The house value is a made-up estimate, not an appraisal.",
+  "assets": [
+    {
+      "category": "cash",
+      "name": "Everyday checking",
+      "institution": "Northwind Bank",
+      "last4": "4419",
+      "balance": 12840.22
+    },
+    {
+      "category": "cash",
+      "name": "Rainy-day savings",
+      "institution": "Northwind Bank",
+      "last4": "9021",
+      "balance": 46250,
+      "note": "Emergency fund, fictional"
+    },
+    {
+      "category": "cash",
+      "name": "Wallet cash",
+      "balance": 640,
+      "note": "Bills in a drawer"
+    },
+    {
+      "category": "brokerage",
+      "name": "Taxable brokerage",
+      "institution": "Lumen Street",
+      "last4": "2284",
+      "balance": 186430.55
+    },
+    {
+      "category": "brokerage",
+      "name": "Old ESPP",
+      "institution": "Lumen Street",
+      "last4": "7730",
+      "balance": 8420.1,
+      "note": "Leftover shares from a made-up employer"
+    },
+    {
+      "category": "retirement",
+      "name": "Traditional 401(k)",
+      "institution": "Meridian Retirement",
+      "last4": "1104",
+      "balance": 214880
+    },
+    {
+      "category": "retirement",
+      "name": "Roth IRA",
+      "institution": "Meridian Retirement",
+      "last4": "6621",
+      "balance": 64320.44
+    },
+    {
+      "category": "crypto",
+      "name": "Cold wallet",
+      "institution": "Self-custody",
+      "balance": 9120,
+      "note": "Made-up mix of coins"
+    },
+    {
+      "category": "real_estate",
+      "name": "Primary home",
+      "institution": "Maple Court",
+      "balance": 640000,
+      "note": "Guess, not an appraisal"
+    },
+    {
+      "category": "vehicle",
+      "name": "2019 wagon",
+      "balance": 14800
+    },
+    {
+      "category": "business",
+      "name": "Studio share",
+      "institution": "Paper Lantern LLC",
+      "balance": 35000,
+      "note": "Minority share in a fake studio"
+    }
+  ],
+  "liabilities": [
+    {
+      "category": "credit_card",
+      "name": "Everyday card",
+      "institution": "Northline",
+      "last4": "1884",
+      "balance": 2140.18,
+      "apr": 22.99,
+      "minimumPayment": 65
+    },
+    {
+      "category": "credit_card",
+      "name": "Travel card",
+      "institution": "Northline",
+      "last4": "3301",
+      "balance": 860.4,
+      "apr": 20.24,
+      "minimumPayment": 35
+    },
+    {
+      "category": "loan",
+      "name": "Wagon loan",
+      "institution": "Civic Credit Union",
+      "last4": "4410",
+      "balance": 6200,
+      "apr": 5.9,
+      "minimumPayment": 285
+    },
+    {
+      "category": "mortgage",
+      "name": "Home mortgage",
+      "institution": "Harbor Mortgage",
+      "last4": "7752",
+      "balance": 412500,
+      "apr": 6.25,
+      "minimumPayment": 2480,
+      "note": "Fictional 30-year loan"
+    }
+  ],
+  "history": [
+    { "date": "2024-12-01", "netWorth": 690000 },
+    { "date": "2025-03-01", "netWorth": 704500 },
+    { "date": "2025-06-01", "netWorth": 728250 },
+    { "date": "2025-09-01", "netWorth": 741800 },
+    { "date": "2025-12-01", "netWorth": 761200 },
+    { "date": "2026-03-01", "netWorth": 779400 },
+    { "date": "2026-06-01", "netWorth": 768900 },
+    { "date": "2026-09-01", "netWorth": 798600 },
+    { "date": "2026-11-30", "netWorth": 811000.73 }
+  ]
+}
