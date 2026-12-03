@@ -67,6 +67,7 @@ jobs:
               if ref.startswith(('data:', '#', 'mailto:')):
                   continue
               assert ref.startswith(base), ref
+          # The encrypt page names the CLI env var. That name is not a passphrase.
           banned = ('sample-passphrase', 'NET_WORTH_PASSPHRASE')
           for path in root.rglob('*'):
               if not path.is_file() or path.name == 'data.enc.json':
@@ -75,6 +76,12 @@ jobs:
                   continue
               text = path.read_text(errors='ignore')
               for secret in banned:
+                  if (
+                      secret == 'NET_WORTH_PASSPHRASE'
+                      and path.name.startswith('encrypt-')
+                      and path.suffix == '.js'
+                  ):
+                      continue
                   if secret in text:
                       raise SystemExit(f'{path} contains {secret}')
           PY
