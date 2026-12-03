@@ -30,7 +30,15 @@ assert.match(index, /rel="manifest"/);
 assert.match(index, /\/Networth\/apple-touch-icon\.png/);
 assert.doesNotMatch(index, /encrypt\.html/);
 assert.doesNotMatch(index, /sample-passphrase/);
-assert.equal(await exists(path.join(dist, 'encrypt.html')), false);
+assert.equal(await exists(path.join(dist, 'encrypt.html')), true);
+const encrypt = await readFile(path.join(dist, 'encrypt.html'), 'utf8');
+assert.match(encrypt, /\/Networth\//);
+assert.doesNotMatch(encrypt, /sample-passphrase/);
+for (const match of encrypt.matchAll(/(?:src|href)="([^"]+)"/g)) {
+  const ref = match[1];
+  if (ref.startsWith('data:') || ref.startsWith('#') || ref.startsWith('mailto:')) continue;
+  assert.equal(ref.startsWith(pagesBase), true, ref);
+}
 
 const robots = await readFile(path.join(dist, 'robots.txt'), 'utf8');
 assert.match(robots, /Disallow:\s*\//);

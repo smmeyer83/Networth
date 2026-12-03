@@ -37,7 +37,7 @@ jobs:
 
       - name: Check the publish directory
         run: |
-          test ! -e dist/encrypt.html
+          test -f dist/encrypt.html
           test ! -e dist/sample-data.json
           test ! -d dist/private
           test -f dist/data.enc.json
@@ -59,6 +59,14 @@ jobs:
           html = (root / 'index.html').read_text()
           assert '/Networth/apple-touch-icon.png' in html
           assert 'encrypt.html' not in html
+          import re
+          encrypt = (root / 'encrypt.html').read_text()
+          refs = re.findall(r'(?:src|href)="([^"]+)"', encrypt)
+          assert refs, 'encrypt.html has no assets'
+          for ref in refs:
+              if ref.startswith(('data:', '#', 'mailto:')):
+                  continue
+              assert ref.startswith(base), ref
           banned = ('sample-passphrase', 'NET_WORTH_PASSPHRASE')
           for path in root.rglob('*'):
               if not path.is_file() or path.name == 'data.enc.json':
